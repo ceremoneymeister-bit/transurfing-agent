@@ -16,13 +16,12 @@ Inspired by Reality Transurfing (Vadim Zeland) + Tafti + modern attention neuros
 ## Install (one-liner)
 
 ```bash
-# from a local checkout (typical during v0.1)
-TRANSURFING_REPO=/root/Antigravity/projects/transurfing-agent \
-  bash /root/Antigravity/projects/transurfing-agent/adapters/korra/install.sh
+# default — clones the public repo:
+bash <(curl -fsSL https://raw.githubusercontent.com/ceremoneymeister-bit/transurfing-agent/main/adapters/korra/install.sh)
 
-# once the repo goes public:
-TRANSURFING_REPO=https://github.com/ceremoneymeister-bit/transurfing-agent.git \
-  bash <(curl -fsSL https://raw.githubusercontent.com/ceremoneymeister-bit/transurfing-agent/main/adapters/korra/install.sh)
+# for offline / development from a local checkout:
+TRANSURFING_REPO=/path/to/transurfing-agent \
+  bash /path/to/transurfing-agent/adapters/korra/install.sh
 ```
 
 The installer is **idempotent** — run it twice, same result. It will NOT restart Korra (you decide).
@@ -40,7 +39,7 @@ Then open a fresh Telegram / Web chat — existing sessions keep the old SOUL.md
 | Variable | Default | What it does |
 |---|---|---|
 | `KORRA_HOME` | `/root/.korra` | Korra bind-mount root on the host |
-| `TRANSURFING_REPO` | `/root/Antigravity/projects/transurfing-agent` | Local path OR `https://github.com/...` URL |
+| `TRANSURFING_REPO` | `https://github.com/ceremoneymeister-bit/transurfing-agent.git` | Git URL OR local path (for offline / dev installs) |
 | `TRANSURFING_VAULT` | `transurfing-vault` | Vault folder name under `$KORRA_HOME` |
 | `KORRA_UID` / `KORRA_GID` | `10000` / `10000` | Container user (Korra's default) |
 

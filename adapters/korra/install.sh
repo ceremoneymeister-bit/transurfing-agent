@@ -4,8 +4,9 @@
 #
 # Default environment:
 #   KORRA_HOME            — host bind-mount root (default: /root/.korra)
-#   TRANSURFING_REPO      — local path or git URL to transurfing-agent
-#                           (default: /root/Antigravity/projects/transurfing-agent)
+#   TRANSURFING_REPO      — local path OR git URL to transurfing-agent
+#                           (default: https://github.com/ceremoneymeister-bit/transurfing-agent.git)
+#                           Override with a local path for offline / dev installs.
 #   TRANSURFING_VAULT     — vault folder name under $KORRA_HOME
 #                           (default: transurfing-vault)
 #   KORRA_UID / KORRA_GID — container user (default: 10000 / 10000)
@@ -25,7 +26,7 @@ set -euo pipefail
 
 # ---------- config ----------
 KORRA_HOME="${KORRA_HOME:-/root/.korra}"
-TRANSURFING_REPO="${TRANSURFING_REPO:-/root/Antigravity/projects/transurfing-agent}"
+TRANSURFING_REPO="${TRANSURFING_REPO:-https://github.com/ceremoneymeister-bit/transurfing-agent.git}"
 TRANSURFING_VAULT_NAME="${TRANSURFING_VAULT:-transurfing-vault}"
 KORRA_UID="${KORRA_UID:-10000}"
 KORRA_GID="${KORRA_GID:-10000}"
