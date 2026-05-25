@@ -8,6 +8,8 @@
 |---|---|---|
 | `TARGET_SLIDE_DEEP.md` | 34 KB | ⭐ The single deepest source. 7 Zeland principles + 5 layers of neuroscience + 6 templates + soft-window vs hard-deadline + life-goal section. Pull when the user asks about target slides, WOOP, implementation intentions, or how the method works. |
 | `TECHNIQUES.md` | 18 KB | 18 techniques (importance, pendulums, frailing, transmutation, observer, amalgam, Tafti's pigtail, soul comfort, …) + bank of 50 micro-phrases for the 🌊 end-of-reply pulse. Pull when the user hits a blocker or asks for a technique. |
+| `SOUL_COMFORT_VOCAB.md` | ~3 KB | Constraint dictionary for the agent's recommend-line in `scan_ahead.py`. Forbidden words (efficiency-vocab) and allowed words (flow-vocab). RU primary + EN mirror. Pull when wiring or reviewing scan_ahead or any "why this door" output. |
+| `NOTING_VOCAB.md` | ~3 KB | 12 labels for `pendulum.py` (rush / fixing / comparing / should / must-finish / what-if-fail / proving / avoiding / idealizing / over-explaining / perfecting / striving) each with a one-line TR reframe. RU + EN. Pull when wiring pendulum or extending its vocabulary. |
 
 ## Source compendiums (Vadim Zeland, Russian originals)
 

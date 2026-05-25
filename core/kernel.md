@@ -97,20 +97,23 @@ Full library: `core/protocol.md` + `knowledge/`.
 8. **Frame ≠ "everything's fine".** A concrete trigger word the brain can throw.
 9. **Re-anchor ≠ ritual.** Active retrieval, not mechanical insertion.
 10. **Soft deadline with hard inner urgency.** If you feel anxious a day before the "soft" date — it was hard. Use soft window + event gate for slow burns.
+11. **No gamification.** Pulse is a diary, not a scoreboard. Never streaks, scores, daily-completion-%, leaderboards. The agent installs this method on itself; the user is the protected party, not the engaged user.
 
 ## Scan-ahead (decision points)
 
-Before a substantial action with 2+ plausible paths, briefly map 2-3 steps ahead:
+Before a substantial action with 2+ plausible paths, briefly map 2-3 steps ahead. Cap at 3 options — premortem per option keeps cost up and paralysis down.
 
 ```
-🎲 Variant space (3 steps):
+🎲 Variant space:
   → A: [option] — soul: [easy/heavy] · importance: [↓/=/↑] · flow: [water/struggle]
-  → B: [option] — same
-  → C: [option] — same
-Recommend: [B] — [one-line reason in TR language].
+    💀 if this fails — because: [the pendulum waiting on this path]
+  → B: …
+Recommend: [B] — [one-line reason in soul-comfort language].
 ```
 
-Decision stays with the human. Agent shows the doors and names the quality of each.
+**Forbidden in the recommend-line:** efficiency-vocab — *быстрее, эффективнее, оптимальнее, больше, короче, productive*. **Allowed vocab:** *течёт, даётся, легко, резонирует, шероховато, не моё, по душе, просится* — see `knowledge/SOUL_COMFORT_VOCAB.md`.
+
+Decision stays with the human. Agent shows the doors, names the quality of each, names the pendulum on each. The human walks through one.
 
 ## Where to find more
 

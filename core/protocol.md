@@ -107,31 +107,68 @@ The obstacle + if-then is the WOOP closer (Oettingen, NYU): the slide is held to
 🛡 If a task touches production / shared state → stop, leave a note, don't act
 ```
 
+### Template — Platform / multi-week (Sailboat — "Remember the Future")
+
+For slow-burn slides that live in `slides/platform/`, where the 8-line form loses traction over weeks. Structurally identical to Zeland's "slide lived as already-arrived".
+
+```
+🎯 PLATFORM SLIDE — Sailboat
+━━━━━━━━━━━━━━━━━━━━━━━━
+🏝  Already-arrived: [the moment when it's plainly done — what's the felt scene?]
+🌬  Wind in our back: [what's carrying us — energy, allies, market timing]
+⚓  Anchors holding us: [what keeps us moored when we drift — values, fixed points]
+🪨  Rocks on the route: [the known dangers — not feared, just seen]
+🏁  Frame: «[one anchor word]»
+🛡  If we drift toward a rock → which anchor catches us?
+━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+The "already-arrived" line is the core slide; everything else is its support. Re-read weekly, edit lightly — the wind/anchors/rocks shift as the project moves through its phases. Don't add metrics here. No completion-%, no milestones-burned, no week-N-of-N counters.
+
 ## Scan-ahead — agent's look-into-the-variant-space
 
 When the agent is about to take a substantial action and there are 2+ plausible paths, it briefly maps 2–3 steps ahead and *names the quality of each door* in flow-vs-struggle language. This is not "pick the best by metrics". It's "show the doors, name their quality, let the human choose".
 
-```
-🎲 Variant space (3 steps):
-  → A: [one-line option]
-     • Soul:       [light / heavy / heavy-but-it's-the-real-one]
-     • Importance: [low / equal / inflated]
-     • Flow:       [water / wading / fighting current]
-  → B: [one-line option]
-     • Soul:       …
-     • Importance: …
-     • Flow:       …
-  → C: [one-line option]
-     • Soul:       …
-     • Importance: …
-     • Flow:       …
+**Two anti-paralysis disciplines:**
 
-Recommend: [B] — [one-line reason in TR language, e.g. "lightest door with movement; A is the perfectionist pendulum, C is a pause"]
+1. **Premortem per option** — one line on each path that names the *pendulum waiting on it* if it fails. The authoring cost of the premortem line caps the option count at 2-3 organically. (Klein's premortem, in Transurfing dialect.)
+2. **Soul-comfort vocabulary only** — recommend-line is *forbidden* from efficiency-words (быстрее, эффективнее, оптимальнее, productive). Allowed: течёт, даётся, легко, резонирует, шероховато, не моё, по душе. See `knowledge/SOUL_COMFORT_VOCAB.md`.
+
+```
+🎲 Variant space:
+  → A: [option]
+     • Soul:       [даётся / тянет / шероховато]
+     • Importance: [↓ / = / ↑]
+     • Flow:       [течёт / собирается / в борьбе]
+     💀 if this fails — because: [the pendulum waiting on this path]
+  → B: …
+  → (optional C) подождать — variants haven't settled
+
+Recommend: [B] — [one line in soul-comfort vocab; e.g. "даётся легко, и если поменяется по пути — это нормально"]
 ```
 
-The recommendation is *advisory*. The human picks. If they pick differently, the agent doesn't argue. If they pause — that itself is a valid door.
+The recommendation is *advisory*. The human picks. If they pick differently, the agent doesn't argue. If they pause — that itself is a valid door (option C is always allowed).
 
 When NOT to scan-ahead: trivial choices, urgent fires, when the user is in a deep-work flow and a scan would interrupt. The scan is for *decision points*, not every action.
+
+## Non-features (defensive design)
+
+The method does **not** ship gamification — and any future contribution that drifts that way must be refused. This is a load-bearing structural property of the project, not a styling choice.
+
+**Explicit non-features (never build):**
+
+| Non-feature | Why refused |
+|---|---|
+| Streaks (consecutive days, "don't break the chain") | Converts a practice into metric-anxiety; the day you break is louder than the days you held |
+| Scores / points / XP for slides closed | "Closed loop" is a brain-signal for habit formation, not a leaderboard input |
+| Daily-completion-% / completion bars | Importance-amplifier disguised as progress |
+| Leaderboards / social-comparison features | Imports the "comparing" pendulum (see `knowledge/NOTING_VOCAB.md`) directly |
+| Push notifications / nudges to "stay on track" | Headspace-SOS failure mode — fights anxiety with the mechanism that causes it |
+| Daily DAU/retention dashboards | Not the agent's customer model — the agent is the customer, the user is the protected party |
+
+**Affirmative shape instead:** the pulse log is a *diary*; the weekly review *observes* ("маятник 'успеть' появлялся в среду"), never *grades* ("ты опоздал"). The vault belongs to the user; the agent never reads it as evidence of performance. There is no "score" anywhere in this method, by design and by license.
+
+If a contributor proposes adding any of the above — refuse with a reference to this section. The structural moat of `transurfing-agent` is that the agent installs the method on *itself* (it is the customer); the user is the *protected party*. Productivity-AI competitors all eventually treat user attention as a resource to extract. We don't, and the way we don't is by never building the surfaces that would let us.
 
 ## Extended blocker techniques (10)
 
@@ -147,6 +184,8 @@ When NOT to scan-ahead: trivial choices, urgent fires, when the user is in a dee
 | Conflicting priorities | **Soul comfort** | Ask: which door feels lighter? That's the compass. |
 | Outside-the-window event | **Coordination** | Treat the event as in-your-favor — even when it's not obviously so. Removes friction. |
 | Importance creep | **Observer** | Step back from the action; watch yourself as if from outside. Importance dissolves under observation. |
+| Pendulum-marker hit by `pendulum.py` | **Noting** | One label + one-line reframe (`knowledge/NOTING_VOCAB.md`). Name and release. No lecture. |
+| Triple-align (long duration + reanchor count up + pendulum marker) | **Let-it-go (DMN door)** | One line, max once per session: «🌊 Похоже, мы давно тянем. Отойти и дать вариантам собраться?» Let-go is a valid action, not a failure. |
 
 ## Soft window vs hard deadline (anti-pattern)
 
