@@ -61,16 +61,27 @@ curl -sSL https://raw.githubusercontent.com/ceremoneymeister-bit/transurfing-age
 
 Контракт адаптеров и API инструментов — в [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
+## Just-in-time обучение (когда агент сам подсказывает)
+
+Агент не читает лекций. Он ссылается на эти файлы *только* в момент, когда тема релевантна:
+
+- [`importance`](docs/learn/importance.ru.md) — главный тормоз; когда ручка важности ползёт вверх
+- [`pendulums`](docs/learn/pendulums.ru.md) — самоподдерживающиеся петли реакции; как им дать провалиться
+- [`slide-not-scenario`](docs/learn/slide-not-scenario.ru.md) — слайд это результат, не план
+- [`no-gamification`](docs/learn/no-gamification.ru.md) — почему этот проект никогда не выпустит streaks/scores/дашборды (structural moat)
+- [`smart-connections-graph`](docs/learn/smart-connections-graph.md) — opt-in рецепт для Obsidian: видеть историю внимания как семантический граф
+
 ## Статус v0.1
 
-- [x] Скелет репо, лицензия, draft ядра
-- [ ] Полный протокол (8-строчный слайд, 6 шаблонов, анти-паттерны)
-- [ ] Knowledge layer + INDEX
-- [ ] 4 инструмента работают
-- [ ] Korra adapter с one-line install
-- [ ] Claude Code adapter с one-line install
-- [ ] Bilingual `docs/learn/` (just-in-time микро-объяснения)
-- [ ] End-to-end smoke-тест
+- [x] Скелет репо, лицензия MIT, ядро (~800 токенов)
+- [x] Полный протокол (8-строчный слайд, 7 шаблонов включая Sailboat для платформенных слайдов, анти-паттерны, scan-ahead с premortem, секция non-features)
+- [x] Knowledge layer (10 конспектов Зеланда/Тафти) + INDEX + SOUL_COMFORT_VOCAB + NOTING_VOCAB
+- [x] 5 инструментов работают — `pulse` / `pendulum` / `frame` / `variant_space` / `scan_ahead` (чистый stdlib, smoke-тест end-to-end пройден)
+- [x] Korra adapter с one-line install (идемпотентность x3 проверена, chown 10000, никогда не делает auto-restart)
+- [x] Claude Code adapter с one-line install (slash commands namespaced, marker-injection в CLAUDE.md, vault в user-space)
+- [x] Bilingual `docs/learn/` — just-in-time микро-объяснения (важность / маятники / слайд-не-сценарий / no-gamification + smart-connections рецепт)
+- [ ] Первый end-to-end smoke на личных Korra и Claude Code автора (открыто)
+- [ ] Публичный push на github.com/ceremoneymeister-bit/transurfing-agent (открыто — пока локально)
 
 ## Благодарности
 

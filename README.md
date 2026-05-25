@@ -61,16 +61,27 @@ After install the agent has the kernel loaded, the vault provisioned at `~/.tran
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the adapter contract and tool API.
 
+## Learn just-in-time (when the agent surfaces it)
+
+The agent doesn't lecture. It links to these *only* at the moment one is relevant:
+
+- [`importance`](docs/learn/importance.md) — the main brake; when your importance dial is creeping up
+- [`pendulums`](docs/learn/pendulums.md) — self-reinforcing reaction loops; how to let them fail
+- [`slide-not-scenario`](docs/learn/slide-not-scenario.md) — the slide is a result, not a plan
+- [`no-gamification`](docs/learn/no-gamification.md) — why this project ships no streaks/scores/dashboards, ever (structural moat)
+- [`smart-connections-graph`](docs/learn/smart-connections-graph.md) — opt-in Obsidian recipe to see your attention-history as a semantic graph
+
 ## Status of v0.1
 
-- [x] Repo skeleton, license, kernel draft
-- [ ] Full protocol document (8-line slide, 6 templates, anti-patterns)
-- [ ] Knowledge layer copied + indexed
-- [ ] Four tools functional
-- [ ] Korra adapter with one-line install
-- [ ] Claude Code adapter with one-line install
-- [ ] Bilingual `docs/learn/` (just-in-time micro-explainers)
-- [ ] End-to-end smoke test
+- [x] Repo skeleton, MIT license, kernel (~800 tokens)
+- [x] Full protocol document (8-line slide, 7 templates incl. Sailboat for platform, anti-patterns, scan-ahead with premortem, non-features section)
+- [x] Knowledge layer (10 Zeland/Tafti compendiums) + INDEX + SOUL_COMFORT_VOCAB + NOTING_VOCAB
+- [x] Five tools functional — `pulse` / `pendulum` / `frame` / `variant_space` / `scan_ahead` (pure stdlib, smoke-tested end-to-end)
+- [x] Korra adapter with one-line install (idempotent x3 tested, chown 10000, never auto-restarts)
+- [x] Claude Code adapter with one-line install (slash commands namespaced, marker-bracketed kernel injection, vault in user-space)
+- [x] Bilingual `docs/learn/` — just-in-time micro-explainers (importance / pendulums / slide-not-scenario / no-gamification + smart-connections recipe)
+- [ ] First end-to-end smoke on author's own Korra and Claude Code (pending)
+- [ ] Public push to github.com/ceremoneymeister-bit/transurfing-agent (pending — local-only until then)
 
 ## Acknowledgements
 
