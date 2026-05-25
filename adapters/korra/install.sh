@@ -31,6 +31,19 @@ TRANSURFING_VAULT_NAME="${TRANSURFING_VAULT:-transurfing-vault}"
 KORRA_UID="${KORRA_UID:-10000}"
 KORRA_GID="${KORRA_GID:-10000}"
 
+# Validate user-controlled env that ends up in shell paths and chown targets.
+# TRANSURFING_VAULT must be a plain folder name — no slashes, no .. — so an attacker
+# who controls env (CI, shared runner, Docker build args) can't make VAULT_DST escape KORRA_HOME.
+if [[ "$TRANSURFING_VAULT_NAME" == */* ]] || [[ "$TRANSURFING_VAULT_NAME" == *..* ]] || [[ -z "$TRANSURFING_VAULT_NAME" ]]; then
+  printf '\033[1;31m✗\033[0m TRANSURFING_VAULT must be a plain directory name (no /, no ..), got: %q\n' "$TRANSURFING_VAULT_NAME" >&2
+  exit 1
+fi
+# KORRA_UID/GID must be positive integers — never 0 (we will not chown root-owned files into root unintentionally).
+if ! [[ "$KORRA_UID" =~ ^[1-9][0-9]*$ ]] || ! [[ "$KORRA_GID" =~ ^[1-9][0-9]*$ ]]; then
+  printf '\033[1;31m✗\033[0m KORRA_UID/GID must be a positive integer (not 0). Got: %q / %q\n' "$KORRA_UID" "$KORRA_GID" >&2
+  exit 1
+fi
+
 SKILL_DST="$KORRA_HOME/skills/domain/transurfing"
 VAULT_DST="$KORRA_HOME/$TRANSURFING_VAULT_NAME"
 SOUL_FILE="$KORRA_HOME/SOUL.md"

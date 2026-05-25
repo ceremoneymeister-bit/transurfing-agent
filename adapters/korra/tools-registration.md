@@ -47,18 +47,19 @@ For each tool the CLI form is:
 
 | Tool             | CLI                                                              |
 |------------------|------------------------------------------------------------------|
-| `pulse.py`       | `python3 -m tools.pulse log --slide '...' --frame '...' --reanchors N --importance MED --closed-as done`<br>`python3 -m tools.pulse review --week 2026-W21` |
-| `pendulum.py`    | `python3 -m tools.pendulum classify "<text>"` → prints `{flags, score}` JSON |
-| `frame.py`       | `python3 -m tools.frame set "<one anchor word>"`  /  `python3 -m tools.frame get` |
-| `variant_space.py` | `python3 -m tools.variant_space add --label "..." --soul easy --importance down --flow water --parent <node_id>` |
+| `pulse.py`       | `python3 -m tools.pulse log --slide '<id>' --frame '<word>' --closed realized\|partial\|branch [--reanchor N] [--flag X] [--summary '...']`<br>`python3 -m tools.pulse review [--week 2026-W21] [--weeks 4] [--save]` |
+| `pendulum.py`    | `python3 -m tools.pendulum check "<text>" [--lang ru\|en] [--json]` → prints `Метка: <label> · напоминание: <reframe>` (or `{label,reframe,score,matches}` JSON with `--json`)<br>`python3 -m tools.pendulum let-go --reanchor N --minutes M [--label <word>] [--reset-session]` |
+| `frame.py`       | `python3 -m tools.frame set "<word>" [--slide-id ID] [--note '...']`  /  `python3 -m tools.frame get`  /  `python3 -m tools.frame clear` |
+| `variant_space.py` | `python3 -m tools.variant_space add --question "Q?" --options "A:text" "B:text" --chose B [--reason "soul-comfort one-liner"] [--premortem A=text --premortem B=text]`<br>`python3 -m tools.variant_space mermaid` / `show` |
+| `scan_ahead.py`  | `python3 -m tools.scan_ahead format <spec.json\|->` (formats a variant scan; refuses if recommend-line uses forbidden efficiency-vocab)<br>`python3 -m tools.scan_ahead lint --reason "..."` |
 
 Korra is expected to run them with `cwd = ~/.korra/skills/domain/transurfing/` so that `python3 -m tools.<name>` resolves. The `SKILL.md` examples include the `cd` step.
 
 Vault path resolution: tools read `$TRANSURFING_VAULT` env if set, else default to `~/.korra/transurfing-vault/`. The installer creates the vault — tools never need to mkdir on first use.
 
-## When tools are not yet present
+## Tool shipping status
 
-The four tools listed above are **not yet shipped** in v0.1 (TaskList items #6-#9). Until then, the skill is still useful — the agent runs the slide / re-anchor / close-loop / 🌊 ТР loop from the kernel alone. Once tools land in `tools/`, the installer picks them up automatically on re-run (it's idempotent — re-running rsyncs the latest repo state into the skill folder). No adapter changes needed.
+All five tools (`pulse.py`, `pendulum.py`, `frame.py`, `variant_space.py`, `scan_ahead.py`) are shipped in v0.1 and smoke-tested end-to-end. The installer is idempotent — re-running brings the skill folder back in sync with the upstream repo at any time. No adapter changes needed.
 
 ## Optional Korra integrations (deferred to TODO)
 

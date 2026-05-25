@@ -9,24 +9,42 @@ Log an **attention pulse** for the current task — one JSON line per task.
 ## Two modes
 
 ### A — append (default)
-1. Determine close-state: if `$ARGUMENTS` matches `realized|partial|different|drop`, use it. Otherwise infer from the recent conversation (`realized ✓` = task done as imagined; `partial` = some done; `different branch` = went another way).
-2. Build the JSON record. Required keys (snake_case):
-   ```json
-   {"ts":"<ISO-8601>","slide":"<one-line>","frame":"<word>","reanchor_count":<int>,"importance_flags":[],"closed_as":"<realized|partial|different|drop>","task":"<one-line>"}
+
+1. Determine close-state: if `$ARGUMENTS` matches `realized|partial|branch`, use it. Otherwise infer from the recent conversation (`realized` = task done as imagined; `partial` = some done; `branch` = went a different way).
+2. Read the latest slide-id from `~/.transurfing-vault/slides/active/` (most recent file, by mtime; fall back to `"—"` if none).
+3. Read the current frame from `~/.transurfing-vault/frames/current.md` (or `"—"` if not set).
+4. Count 🏁 re-anchor lines you've seen in this conversation (or 0).
+5. Call the shipped tool — it handles ISO week, UTC timestamp, JSONL append, file create:
+
+   ```bash
+   cd ~/.claude/skills/transurfing-agent
+   python3 -m tools.pulse log \
+     --slide '<slide-id>' \
+     --frame '<frame-word>' \
+     --closed realized|partial|branch \
+     [--reanchor <N>] \
+     [--flag <pendulum-label-from-pendulum-tool>] \
+     [--summary '<one-line task summary>']
    ```
-   - `slide` and `frame` come from `~/.transurfing-vault/slides/active/` (latest file) and `~/.transurfing-vault/frames/current.md`. Fall back to "—" if not set.
-   - `reanchor_count`: count of 🏁 re-anchor lines seen in this conversation, or 0.
-   - `importance_flags`: leave `[]` for v0.1 (until `pendulum.py` exists; once written, call `python -m tools.pendulum` on the recent task text).
-3. Append one line to `~/.transurfing-vault/pulse/$(date -u +%Y-W%V).jsonl` (ISO week, UTC). Create the file if missing.
-4. If the slide was in `slides/active/`, **move** the matching file to `slides/closed/` with the close-state appended to the body. Use `git mv`-style logic with `mv` via Bash.
-5. Reply with one line: `pulse logged → ~/.transurfing-vault/pulse/<file>.jsonl · slide closed as <state>`.
+
+   `--flag` is repeatable (one per noting label). Leave it off if `tools.pendulum check` returned nothing.
+6. If the slide was in `slides/active/`, move the matching file to `slides/closed/` with the close-state appended to the body (`mv` via Bash).
+7. Reply with one line: `pulse logged → ~/.transurfing-vault/pulse/<week>.jsonl · slide closed as <state>`.
 
 ### B — week summary
+
 If `$ARGUMENTS` starts with `week`:
-1. Read the current week's JSONL (`pulse/$(date -u +%Y-W%V).jsonl`).
-2. Compute: total pulses · % closed as `realized` vs `partial` vs `different` · most-used frame word · average `reanchor_count` · top 3 most-flagged importance markers (if any).
-3. Write a markdown summary to `~/.transurfing-vault/insights/$(date -u +%Y-W%V).md` (overwrite if exists — it's a snapshot).
-4. Show the summary inline to the user.
+
+```bash
+cd ~/.claude/skills/transurfing-agent
+python3 -m tools.pulse review [--week 2026-W21] [--weeks 4] [--save]
+```
+
+- Without `--week`, defaults to the current ISO week.
+- `--weeks N` aggregates the last N weeks.
+- `--save` also writes the summary to `~/.transurfing-vault/insights/<week>.md`.
+
+The review is **observational, never prescriptive** — it shows which frames recurred, which closure shapes happened, which pendulum markers kept coming up. It does **not** score, grade, or rank. Show the markdown output inline. If user asked for it explicitly via `week`, pass `--save`.
 
 ## Don'ts
 

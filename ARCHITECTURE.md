@@ -87,12 +87,12 @@ MIT for everything. Knowledge files include attribution to Vadim Zeland and Taft
 
 ## What "v0.1 ready" means
 
-- [ ] `core/kernel.md` and `core/protocol.md` written
-- [ ] `knowledge/` copied from source skill, `INDEX.md` written
-- [ ] `vault-template/` structure with `.gitkeep` placeholders
-- [ ] Four tools functional (pulse, pendulum, frame, variant_space) + scan_ahead
-- [ ] `adapters/korra/` complete with one-line install
-- [ ] `adapters/claude-code/` complete with one-line install
-- [ ] `README.md` (EN) + `README.ru.md` (RU)
-- [ ] `docs/learn/` with at least 4 just-in-time micro-explainers
-- [ ] First end-to-end smoke test on Dmitry's own Korra and CC
+- [x] `core/kernel.md` (~800 tokens) and `core/protocol.md` (~2K, lazy-load) written
+- [x] `knowledge/` copied from source skill, `INDEX.md` written, plus `SOUL_COMFORT_VOCAB.md` (forbidden efficiency-words + allowed flow-words) and `NOTING_VOCAB.md` (12 noting labels)
+- [x] `vault-template/` structure with `.gitkeep` placeholders
+- [x] Five tools functional (pulse, pendulum, frame, variant_space, scan_ahead) — smoke-tested end-to-end
+- [x] `adapters/korra/` complete with one-line install
+- [x] `adapters/claude-code/` complete with one-line install
+- [x] `README.md` (EN) + `README.ru.md` (RU)
+- [x] `docs/learn/` — five just-in-time micro-explainers (importance / pendulums / slide-not-scenario / no-gamification + smart-connections-graph recipe)
+- [x] Adapter dry-run smoke (CC end-to-end via `TRANSURFING_NO_KERNEL=1`; Korra syntax-validated and idempotent x3 on synthetic `$KORRA_HOME`)

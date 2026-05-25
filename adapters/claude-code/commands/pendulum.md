@@ -13,41 +13,49 @@ Classify text for **pendulum** (energy-stealing attention sinks) and **importanc
 
 ## Implementation
 
-**If `~/.claude/skills/transurfing-agent/tools/pendulum.py` exists:**
+Use the shipped tool — it lives under the cloned skill repo.
+
 ```bash
-echo "<text>" | python3 -m tools.pendulum --json
+cd ~/.claude/skills/transurfing-agent
+python3 -m tools.pendulum check "<text>" [--lang ru|en] [--json]
 ```
-Use the JSON output (`flags`, `score`, `category`) verbatim.
 
-**If the tool doesn't exist yet (v0.1 pre-tools):**
-Run a minimal scan inline. Look for these marker families and tag each match:
+If `$ARGUMENTS` is non-empty, pass it as the text. Otherwise, capture the user's last 1-2 messages from the conversation and pass them.
 
-| Marker family | Sample regex (ru/en) | Tag |
-|---|---|---|
-| Obligation / должен | `(?i)\b(должен[а-я]*\|обязан[а-я]*\|must\|have to\|need to)\b` | obligation |
-| Urgency hype | `(?i)\b(срочно\|немедленно\|asap\|right now\|burning)\b` | urgency |
-| Perfectionism | `(?i)\b(идеально\|безупречно\|perfect(ly)?\|flawless)\b` | perfectionism |
-| Social pendulum | `(?i)\b(все говорят\|они скажут\|everyone says\|people will think)\b` | social |
-| Catastrophizing | `(?i)\b(всё пропало\|это конец\|disaster\|catastrophe\|ruined)\b` | catastrophe |
-| Self-flagellation | `(?i)\b(я тупой\|опять облажался\|I'm stupid\|I always fail)\b` | self-flag |
+The tool emits **one** strongest hit (or nothing if the text is clean). Default human-readable shape:
 
-Score = number of distinct families hit (0–6). Category: `0 = flow`, `1-2 = mild`, `3-4 = elevated`, `5+ = high pendulum grip`.
+```
+⚠️ Метка: <label> · напоминание: <reframe>
+```
+
+With `--json`, it emits:
+
+```json
+{"label": "должен", "reframe": "«Должен» — это маятник. Что хочешь?", "score": 2, "matches": ["должен", "обязан"]}
+```
+
+The 12 labels and their reframes live in `knowledge/NOTING_VOCAB.md` — never invent new labels, never paraphrase the reframe.
+
+### DMN let-it-go branch (Scout Door 8)
+
+If the agent has been running a single task with multiple re-anchors and ≥45 minutes elapsed, also call:
+
+```bash
+python3 -m tools.pendulum let-go --reanchor <N> --minutes <M> --label <label-from-check>
+```
+
+It will emit **one** soft line (`🌊 Похоже, мы давно тянем. Отойти и дать вариантам собраться?`) **at most once per session** — the state is tracked in the vault. Don't loop this.
 
 ## Output
 
-Reply with a short block:
+Show the one-line noting to the user. That's the whole output for a positive hit. If the tool returned nothing (clean text), say nothing — silence is the correct response when nothing's wrong.
 
-```
-🏴 Pendulum scan
-  flags: obligation, urgency, perfectionism
-  score: 3 / 6  (elevated)
-  → Technique: drop the pendulum. Say "OK, we'll be late" out loud once. Feel the pressure leave.
-```
-
-If `score >= 3`, suggest one technique from the kernel's blocker table (drop pendulum / reduce importance / amalgam / lease-out) matching the dominant flag.
+If `score >= 2` AND the same label has fired twice this session, skip the noting line — repetition kills the cue (kernel anti-pattern #5).
 
 ## Don'ts
 
 - Don't analyze the *user's personality* — only the text. Stateless.
-- Don't moralize. Name the marker, name the technique, stop.
+- Don't moralize. Name the marker, name the reframe, stop.
+- Don't invent labels not in `knowledge/NOTING_VOCAB.md`.
 - Don't run on trivia ("ok thanks" doesn't need a pendulum scan).
+- Don't stack labels — the tool emits one strongest hit; respect it.

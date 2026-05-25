@@ -124,14 +124,26 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.cmd == "format":
+        MAX_INPUT_BYTES = 1_048_576  # 1 MB — scan specs are tiny; reject obviously-pathological inputs.
         if args.spec_file == "-":
-            spec = json.loads(sys.stdin.read())
+            raw = sys.stdin.read(MAX_INPUT_BYTES + 1)
         else:
-            spec = json.loads(Path(args.spec_file).read_text(encoding="utf-8"))
+            raw = Path(args.spec_file).read_text(encoding="utf-8")
+        if len(raw) > MAX_INPUT_BYTES:
+            print(f"⛔ spec exceeds {MAX_INPUT_BYTES} bytes — refusing.", file=sys.stderr)
+            return 1
+        try:
+            spec = json.loads(raw)
+        except (json.JSONDecodeError, RecursionError, ValueError) as e:
+            print(f"⛔ invalid spec: {e}", file=sys.stderr)
+            return 1
+        if not isinstance(spec, dict):
+            print(f"⛔ spec must be a JSON object, got {type(spec).__name__}", file=sys.stderr)
+            return 1
         try:
             sys.stdout.write(format_scan(spec))
             return 0
-        except ValueError as e:
+        except (ValueError, RecursionError, TypeError, KeyError) as e:
             print(f"⛔ {e}", file=sys.stderr)
             return 1
 

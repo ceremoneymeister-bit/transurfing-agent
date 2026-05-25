@@ -22,6 +22,7 @@
 # Flags via env:
 #   TRANSURFING_VAULT          — vault path        (default: ~/.transurfing-vault)
 #   TRANSURFING_SKILL_DIR      — skill dir         (default: ~/.claude/skills/transurfing-agent)
+#   TRANSURFING_CMD_DIR        — slash commands    (default: ~/.claude/commands/transurfing)
 #   TRANSURFING_NO_KERNEL=1    — skip CLAUDE.md injection, just print snippet
 #   TRANSURFING_LOCAL_REPO     — copy from local path instead of git clone
 
@@ -37,10 +38,11 @@ REPO_URL="${TRANSURFING_REPO_URL:-https://github.com/ceremoneymeister-bit/transu
 SKILL_DIR="${TRANSURFING_SKILL_DIR:-$HOME/.claude/skills/transurfing-agent}"
 VAULT_DIR="${TRANSURFING_VAULT:-$HOME/.transurfing-vault}"
 CLAUDE_RULES="$HOME/.claude/CLAUDE.md"
-CMD_DIR="$HOME/.claude/commands/transurfing"
+CMD_DIR="${TRANSURFING_CMD_DIR:-$HOME/.claude/commands/transurfing}"
 LOCAL_SRC="${TRANSURFING_LOCAL_REPO:-}"
 
-KERNEL_MARK_START="<!-- transurfing-agent kernel: start (managed; do not edit between markers) -->"
+# Markers MUST stay in sync with adapters/korra/install.sh — both adapters share the kernel block format.
+KERNEL_MARK_START="<!-- transurfing-agent kernel: start -->"
 KERNEL_MARK_END="<!-- transurfing-agent kernel: end -->"
 
 # ---------- preflight ----------

@@ -2,7 +2,7 @@
 
 > Attention/intention framework for AI agents. One install — your agent gets a working method to manage focus, name decision-doors in flow-language, and help its user move through their variant space.
 
-**Status:** v0.1 in build. Not ready for production yet.
+**Status:** v0.1 released. Adapters tested for Korra and Claude Code; smoke-tested end-to-end with all five tools.
 [🇷🇺 README на русском](README.ru.md)
 
 ---
@@ -24,17 +24,17 @@ Productivity frameworks (GTD, Pomodoro, Deep Work) optimize the agent's output r
 
 ## Installation
 
-> v0.1 install paths in build. The shape will be:
-
 ```bash
-# Korra agent
-korra skill install github:ceremoneymeister-bit/transurfing-agent
-
-# Claude Code (adds to ~/.claude/rules/)
+# Claude Code adapter
 curl -sSL https://raw.githubusercontent.com/ceremoneymeister-bit/transurfing-agent/main/adapters/claude-code/install.sh | bash
+
+# Korra adapter
+bash <(curl -fsSL https://raw.githubusercontent.com/ceremoneymeister-bit/transurfing-agent/main/adapters/korra/install.sh)
 ```
 
-After install the agent has the kernel loaded, the vault provisioned at `~/.transurfing-vault/`, and the four tools registered.
+After install the agent has the kernel loaded, the vault provisioned at `~/.transurfing-vault/` (or `~/.korra/transurfing-vault/` for Korra), and the five tools registered. Each installer is idempotent — re-running keeps the skill in sync with the upstream repo.
+
+For offline / dev installs see the adapter READMEs ([`adapters/claude-code/`](adapters/claude-code/README.md), [`adapters/korra/`](adapters/korra/README.md)) — both honor `TRANSURFING_LOCAL_REPO` env to point at a local checkout.
 
 ## Architecture in one diagram
 

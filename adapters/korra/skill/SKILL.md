@@ -74,7 +74,7 @@ python3 -m tools.<name> <subcommand> [args]
 
 A fifth helper, `scan_ahead.py`, sketches a 2-3 step variant tree at decision points. Reactive helper — called by the agent, not the user.
 
-**Tool status (v0.1):** the four tools are wired by the adapter and the SKILL.md but **not yet shipped** in `tools/` (project TaskList items #6-#9). Until they appear the agent runs the loop from the kernel only. As soon as the tools land in `tools/`, re-running the adapter `install.sh` pulls them in (idempotent).
+**Tool status (v0.1):** all five tools (`pulse.py`, `pendulum.py`, `frame.py`, `variant_space.py`, plus the agent-reactive `scan_ahead.py` helper) are shipped and smoke-tested end-to-end. Re-running the adapter `install.sh` keeps them in sync with the upstream repo (idempotent).
 
 ## Anti-patterns (don't)
 

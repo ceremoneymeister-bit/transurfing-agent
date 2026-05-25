@@ -37,9 +37,24 @@ Good: `B — door is open already, low importance, fits the flow.`
 Good: `A — soul comfort signals yes; the resistance on B is the pendulum, not the truth.`
 Avoid: `Door B is objectively correct because…` — leave the decision with the user.
 
-## Persistence (optional)
+## Persistence
 
-If `~/.claude/skills/transurfing-agent/tools/variant_space.py` exists, append the variant set to `~/.transurfing-vault/variants/space.canvas` (Obsidian Canvas JSON). Until that tool ships, just show the block in chat; persistence is a v0.2+ feature.
+After showing the variant block in chat, persist it using the shipped tool:
+
+```bash
+cd ~/.claude/skills/transurfing-agent
+python3 -m tools.variant_space add \
+  --question "<the decision phrased as a question>" \
+  --options "A:<one-line option A>" "B:<one-line option B>" "C:<one-line option C>" \
+  --chose <letter> \
+  --reason "<one-line in soul-comfort vocab — see knowledge/SOUL_COMFORT_VOCAB.md>" \
+  --premortem A="<one-line pendulum scenario>" \
+  --premortem B="<one-line pendulum scenario>"
+```
+
+The tool appends a colored Obsidian Canvas node group to `~/.transurfing-vault/variants/space.canvas` (chosen=green, considered=yellow, wait=cyan). It also accepts `mermaid` and `show` subcommands for non-Obsidian readers.
+
+`--reason` is hard-linted: efficiency-vocab (`быстрее, эффективнее, faster, more, optimal, productive, должно, надо…`) is **rejected**. Rephrase in soul-comfort vocab or pause without recommending. See `tools/scan_ahead.py lint` for the full forbidden list.
 
 ## Don'ts
 

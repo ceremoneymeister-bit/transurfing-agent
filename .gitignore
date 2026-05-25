@@ -29,3 +29,7 @@ vault-template/frames/current.md
 # Secrets (no secrets expected, but defensive)
 .env
 *.token
+*.key
+*.pem
+*.session
+*.secret
